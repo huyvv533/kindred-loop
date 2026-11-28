@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KindredLoop — Safety-Gated Neighborhood Family &amp; Kids Gear Exchange</title>
+  <meta name="description" content="Steam-sanitized strollers, cribs, car seats, carriers and balance bikes for 7-day neighborhood lending or buy-out. Built on the Open Agentic Web MVP Profile 0.3.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="brand-mark" href="#top">
+        <span class="brand-orb" aria-hidden="true">KL</span>
+        <span>
+          <strong>KindredLoop</strong>
+          <small>Neighborhood Family Gear Exchange • MVP Profile 0.3</small>
+        </span>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#fit-checker">Child Fit Check</a>
+        <a href="#catalog-section">Inspected Gear</a>
+        <a href="#basket-section">Reserve Basket (<span id="basket-count">0</span>)</a>
+        <a href="#hubs-section">Pickup Hubs</a>
+        <a class="pill-cta" href="#assistant">Ask Assistant</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="hero-card" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">OPEN AGENTIC WEB • CIRCULAR FAMILY EXCHANGE • CPSC CROSS-CHECKED</p>
+        <h1 id="hero-title">Borrow or buy steam-sanitized kids gear—verified across the Open Agentic Web.</h1>
+        <p class="lead">
+          Every stroller, crib, carrier, bouncer and balance bike at KindredLoop is torque-checked, steam-sanitized at 105°C, and tagged with its exact manufacturer batch. Check child age &amp; weight compatibility instantly, build a 7-day borrow or buy-out basket, cross-check 3,339 official recall notices through our linked partner site, and lock a free 48-hour hub pickup hold.
+        </p>
+        <div class="protocol-strip" aria-label="Published Open Agentic Web artifacts">
+          <span class="badge-live">● Live Agent Network: <code>kindred_loop</code></span>
+          <a href="./agent-manifest.json">agent-manifest.json</a>
+          <a href="./kindred_loop.network.json">kindred_loop.network.json</a>
+          <a href="./links.json">links.json</a>
+          <a href="./bridge/action-bridge.html">action-bridge</a>
+        </div>
+        <div class="sim-bar" aria-label="Interactive protocol preview">
+          <span class="sim-label">Interactive Trust Boundary Preview (No API Key Required):</span>
+          <button type="button" id="preview-consent-btn" class="btn-secondary">Preview Cross-Origin Consent Card</button>
+          <button type="button" id="preview-hold-btn" class="btn-secondary">Preview Irreversible Hold Dialog</button>
+          <span id="preview-feedback" class="sim-feedback" role="status"></span>
+        </div>
+      </div>
+      <aside class="hero-stats" aria-label="Exchange highlights">
+        <div class="stat-tile">
+          <span class="stat-kicker">Inspection Standard</span>
+          <strong id="policy-sanitization">105°C Steam + 14-Point Harness &amp; Frame Check</strong>
+          <small>Logged per batch before hub shelving</small>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-kicker">Hold Window &amp; Payment</span>
+          <strong id="policy-hold">Free 48-Hour Hub Hold • Pay In-Person Only</strong>
+          <small>No online card collection, shipping or promo codes</small>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-kicker">Cross-Origin Safety Peer</span>
+          <strong><a id="partner-recalled-link" href="https://chen931222.github.io/recalled/" target="_blank" rel="noopener">Recalled? (CPSC &amp; Health Canada Notices)</a></strong>
+          <small>Queried in your browser only after Consent Card approval</small>
+        </div>
+      </aside>
+    </section>
+
+    <section id="fit-checker" class="panel-card" aria-labelledby="fit-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DETERMINISTIC SAFETY FILTER</p>
+          <h2 id="fit-heading">Child Age &amp; Weight Fit Calculator</h2>
+        </div>
+        <p class="muted">Matches your child’s exact age and weight against manufacturer harness, bassinet and frame limits.</p>
+      </div>
+      <form id="fit-form" class="fit-grid" novalidate>
+        <div class="field">
+          <label for="fit-months">Child age (months)</label>
+          <input id="fit-months" name="childMonths" type="number" min="0" max="72" step="1" value="6">
+        </div>
+        <div class="field">
+          <label for="fit-kg">Child weight (kg)</label>
+          <input id="fit-kg" name="childKg" type="number" min="2" max="30" step="0.1" value="7.8">
+        </div>
+        <div class="field">
+          <label for="category-filter">Gear category</label>
+          <select id="category-filter" name="category">
+            <option value="all">All categories (8 items)</option>
+            <option value="stroller">Strollers &amp; Wagons</option>
+            <option value="sleep">Sleep &amp; Nursery</option>
+            <option value="carrier">Carriers &amp; Bouncers</option>
+            <option value="mobility">Balance Bikes &amp; High Chairs</option>
+          </select>
+        </div>
+        <div class="fit-actions">
+          <button type="submit" id="fit-apply-btn" class="btn-primary">Check Compatible Gear</button>
+          <button type="button" id="fit-reset-btn" class="btn-ghost">Show All Gear</button>
+        </div>
+      </form>
+      <p id="fit-summary" class="fit-summary" role="status">Showing all 8 inspected gear items across 3 neighborhood hubs.</p>
+    </section>
+
+    <div class="workspace-grid">
+      <section id="catalog-section" aria-labelledby="catalog-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">LIVE HUB INVENTORY</p>
+            <h2 id="catalog-heading">Inspected Family &amp; Kids Gear</h2>
+          </div>
+          <p class="muted">Choose a <strong>7-Day Borrow</strong> or <strong>Keep / Buy-Out</strong> on any available item.</p>
+        </div>
+        <div id="catalog-grid" class="catalog-grid" aria-live="polite"></div>
+      </section>
+
+      <aside id="basket-section" class="basket-panel" aria-labelledby="basket-heading">
+        <div class="basket-card">
+          <div class="basket-header">
+            <h2 id="basket-heading">Reserve Basket</h2>
+            <span class="version-pill">State v<span id="basket-version">0</span></span>
+          </div>
+          <p id="basket-empty" class="muted">Your reserve basket is empty. Add a 7-day borrow or buy-out item from the catalog or ask the KindredLoop assistant.</p>
+          <ul id="basket-list" class="basket-list"></ul>
+          <div class="basket-totals">
+            <span>Due at hub pickup</span>
+            <strong id="basket-total">$0.00</strong>
+          </div>
+          <button type="button" id="basket-clear-btn" class="btn-ghost full-width" hidden>Clear basket</button>
+
+          <hr class="divider">
+
+          <form id="hold-form" class="hold-form" novalidate>
+            <h3>Place Free 48-Hour Hub Hold</h3>
+            <p class="small-note">Holds are simulated in this tab—no online payment is taken. Hub staff inspect straps with you at pickup.</p>
+            <div class="field">
+              <label for="hold-name">Parent or caregiver name</label>
+              <input id="hold-name" name="parentName" type="text" maxlength="80" autocomplete="name" placeholder="e.g. Minh Tran">
+            </div>
+            <div class="field">
+              <label for="hold-hub">Neighborhood pickup hub</label>
+              <select id="hold-hub" name="pickupHub">
+                <option value="maple_commons">Maple Commons Hub (09:00–19:00)</option>
+                <option value="harbor_library">Harbor Library Annex (09:00–19:00)</option>
+                <option value="cedar_park">Cedar Park Family Co-op (09:00–19:00)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="hold-time">Same-day pickup time (09:00–19:00)</label>
+              <input id="hold-time" name="pickupTime" type="time" value="15:30">
+            </div>
+            <p id="hold-error" class="field-error" role="alert" hidden></p>
+            <button type="submit" id="hold-submit-btn" class="btn-gold full-width">Reserve 48-Hour Hub Hold</button>
+          </form>
+
+          <section id="hold-receipt" class="receipt-box" aria-live="polite" hidden>
+            <p class="eyebrow">CONFIRMED DEMO HOLD</p>
+            <h4 id="receipt-id">KL-1001</h4>
+            <p id="receipt-details"></p>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <section id="hubs-section" class="panel-card hubs-card" aria-labelledby="hubs-heading">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">NEIGHBORHOOD PICKUP &amp; BOUNDARIES</p>
+          <h2 id="hubs-heading">Hub Hours, Inspection Rules &amp; Linked Safety Partners</h2>
+        </div>
+      </div>
+      <div class="hubs-grid">
+        <div>
+          <h3>Three Local Hubs (Open Daily <span id="facts-hours">09:00–19:00</span>)</h3>
+          <ul id="facts-hubs" class="clean-list">
+            <li><strong>Maple Commons Hub:</strong> 214 Maple Ave, Suite B — Stroller test track &amp; car-seat bench</li>
+            <li><strong>Harbor Library Annex:</strong> 88 Quay Street, Ground Floor — Quiet nursing room &amp; scale</li>
+            <li><strong>Cedar Park Family Co-op:</strong> 502 Cedar Grove Rd — Covered loading bay</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What KindredLoop Does Not Do</h3>
+          <p id="facts-boundaries">
+            KindredLoop is a local in-person gear exchange: we do not process online payments, accept coupon codes, ship gear by mail or courier, hold items past 48 hours, reserve for future dates, alter or cancel a placed hold in chat, appraise uninspected home gear online, or issue government safety certificates.
+          </p>
+          <p class="small-note">
+            Questions? Call the hub desk at <strong id="facts-phone">(555) 019-4820</strong> or check official recall notices directly on <a href="https://chen931222.github.io/recalled/" target="_blank" rel="noopener">Recalled? Safety Notice Checker</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant panel-card" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <p class="eyebrow">BROWSER-EXECUTED NEURO-SAN AGENT NETWORK • BYOK / OTARI / OPENROUTER</p>
+        <h2 id="assistant-heading">Ask KindredLoop Gear Exchange</h2>
+        <p>Ask which strollers, cribs, carriers or bikes fit your child’s age and weight, update your 7-day borrow or buy basket, cross-check official U.S. CPSC and Health Canada recall notices through Recalled? after approving a consent card, or place a 48-hour hub pickup hold.</p>
+        <p class="assistant-note">Your messages and the catalog or basket data this assistant reads go only to the LLM provider you choose in ⚙ AI model settings below. Partner calls never share your API key or personal details, and any 48-hour hold asks for your confirmation before it runs.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>KindredLoop Gear Exchange • Open Agentic Web Challenge (MVP Profile 0.3) • Built with zero server-side inference custody.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "kindred_loop"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

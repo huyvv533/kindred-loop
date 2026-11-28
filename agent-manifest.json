@@ -1,0 +1,86 @@
+{
+  "brand": "KindredLoop Gear Exchange",
+  "networks": [
+    {
+      "name": "kindred_loop",
+      "front_man": "kindred_loop_assistant",
+      "hocon": "./kindred_loop.network.json",
+      "description": "Check baby and kids gear specs, run child age and weight fit checks, build a borrow or buy basket, verify CPSC and Health Canada recalls via Recalled?, and place a 48-hour neighborhood hub hold.",
+      "tags": [
+        "agentified-website",
+        "family-gear",
+        "circular-economy",
+        "safety-verified"
+      ],
+      "sample_queries": [
+        "Which strollers and carriers fit a 5-month-old baby weighing 7.2 kg?",
+        "Add the UPPAbaby Cruz V2 stroller to my basket as a 7-day borrow.",
+        "Check with Recalled? whether the UPPAbaby Cruz V2 stroller has any recall notices.",
+        "Place a 48-hour hold for Minh Tran at Maple Commons Hub at 15:30.",
+        "Can you take my credit card payment online or ship a crib to another state?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://chen931222.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kindred_loop",
+    "front_man": "kindred_loop_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0369a1"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kindred_loop",
+        "front_man": "kindred_loop_assistant",
+        "aliases": [
+          "kindred_loop",
+          "kindred_loop_assistant"
+        ],
+        "url": "kindred_loop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_exchange_state",
+      "check_child_fit",
+      "add_to_basket",
+      "set_basket_items",
+      "place_demo_hold",
+      "place_partner_hold"
+    ]
+  }
+}

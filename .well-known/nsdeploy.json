@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kindred_loop",
+      "front_man": "kindred_loop_assistant",
+      "aliases": [
+        "kindred_loop",
+        "kindred_loop_assistant"
+      ],
+      "url": "kindred_loop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
