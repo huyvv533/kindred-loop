@@ -520,9 +520,10 @@ export class App {
 
   renderCatalog() {
     const grid = this.doc.getElementById("catalog-grid");
-    grid.children = [];
     if (typeof grid.replaceChildren === "function") {
       grid.replaceChildren();
+    } else {
+      grid.children = [];
     }
     const fitExcludedMap = new Map();
     if (this.activeFit && this.activeFit.ok) {
@@ -607,9 +608,10 @@ export class App {
     this.doc.getElementById("basket-clear-btn").hidden = lines.length === 0;
 
     const list = this.doc.getElementById("basket-list");
-    list.children = [];
     if (typeof list.replaceChildren === "function") {
       list.replaceChildren();
+    } else {
+      list.children = [];
     }
     for (const line of lines) {
       const li = this.doc.createElement("li");
